@@ -8,14 +8,4 @@ public class Circle extends Body {
         super("Circle", cor, mass, s, v, a);
         this.r = r;
     }
-
-    @Override
-    public void erase() {
-        super.erase();
-    }
-
-    @Override
-    public void show() {
-        super.show();
-    }
 }

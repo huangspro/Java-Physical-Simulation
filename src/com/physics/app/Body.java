@@ -1,7 +1,7 @@
 package com.pyhsics.app;
 
 
-public class Body {
+public class Body extends JPanel {
     public double cor; // coefficient of restitution
     public double mass;
     public String name;
@@ -22,11 +22,12 @@ public class Body {
         this.a = a;
     }
 
-    public void show() {
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        UI.paint(this);
     }
 
-    public void erase() {
-    }
 
     public void step(double t) {
         if (!this.fixed) {

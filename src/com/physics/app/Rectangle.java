@@ -25,14 +25,4 @@ public class Rectangle extends Body {
         this.h = left_top.y - right_bottom.y;
         this.w = right_bottom.x - left_top.x;
     }
-
-    @Override
-    public void erase() {
-        super.erase();
-    }
-
-    @Override
-    public void show() {
-        super.show();
-    }
 }

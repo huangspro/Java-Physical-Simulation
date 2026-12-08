@@ -5,7 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 
 
-public class UI{
+public class UI {
     public static void drawCircle(Graphics g, Circle c, Color color) {
         g.setColor(color);
         g.drawOval(
@@ -26,5 +26,10 @@ public class UI{
         int height = (int) (rectangle.right_bottom.y - rectangle.left_top.y);
 
         g.drawRect(x, y, width, height);
+    }
+
+    public static void paint(Graphics g, Body b) {
+        if (b instanceof Rectangle) drawRectangle(g, b, "blue");
+        if (b instanceof Circle) drawCircle(g, b, "red");
     }
 }
