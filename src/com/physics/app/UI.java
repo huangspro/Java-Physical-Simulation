@@ -9,8 +9,8 @@ public class UI {
     public static void drawCircle(Graphics g, Circle c, Color color) {
         g.setColor(color);
         g.drawOval(
-                c.s.sx - c.r,
-                c.s.sy - c.r,
+                c.s.x - c.r,
+                c.s.y - c.r,
                 c.r * 2,
                 c.r * 2
         );
@@ -29,7 +29,7 @@ public class UI {
     }
 
     public static void paint(Graphics g, Body b) {
-        if (b instanceof Rectangle) drawRectangle(g, b, "blue");
-        if (b instanceof Circle) drawCircle(g, b, "red");
+        if (b instanceof Rectangle) drawRectangle(g, (Rectangle) b, Color.BLUE);
+        if (b instanceof Circle) drawCircle(g, (Circle) b, Color.RED);
     }
 }

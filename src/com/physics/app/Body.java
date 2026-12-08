@@ -1,5 +1,7 @@
 package com.pyhsics.app;
 
+import javax.swing.*;
+import java.awt.*;
 
 public class Body extends JPanel {
     public double cor; // coefficient of restitution
@@ -25,7 +27,7 @@ public class Body extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        UI.paint(this);
+        UI.paint(g, this);
     }
 
 

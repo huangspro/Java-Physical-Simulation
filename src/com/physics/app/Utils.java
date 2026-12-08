@@ -5,11 +5,11 @@ public class Utils {
     public Utils() {
     }
 
-    public double dis(double x1, double y1, double x2, double y2) {
+    public static double dis(double x1, double y1, double x2, double y2) {
         return Math.hypot(x1 - x2, y1 - y2);
     }
 
-    public double dis(Body b1, Body b2) {
+    public static double dis(Body b1, Body b2) {
         double x1 = b1.s.x;
         double y1 = b1.s.y;
         double x2 = b2.s.x;
@@ -18,7 +18,7 @@ public class Utils {
         return Math.hypot(x1 - x2, y1 - y2);
     }
 
-    public boolean check_circle_rectangle(Body c, Body r) {
+    public static boolean check_circle_rectangle(Body c, Body r) {
         Circle circle = (Circle) c;
         Rectangle rectangle = (Rectangle) r;
 
@@ -121,7 +121,7 @@ public class Utils {
         return true;
     }
 
-    public boolean check_circle_circle(Body c1, Body c2) {
+    public static boolean check_circle_circle(Body c1, Body c2) {
         Circle circle1 = (Circle) c1;
         Circle circle2 = (Circle) c2;
 
@@ -174,7 +174,7 @@ public class Utils {
         return false;
     }
 
-    public boolean check_rectangle_rectangle(Body c, Body r) {
+    public static boolean check_rectangle_rectangle(Body c, Body r) {
         if (c instanceof Rectangle
                 && r instanceof Rectangle
                 && ((Rectangle) c).left_top.x <= ((Rectangle) r).right_bottom.x
@@ -257,7 +257,7 @@ public class Utils {
         return false;
     }
 
-    public boolean check_collision(Body b1, Body b2) {
+    public static boolean check_collision(Body b1, Body b2) {
         if (b1 instanceof Circle && b2 instanceof Circle) {
             return check_circle_circle(b1, b2);
         }
