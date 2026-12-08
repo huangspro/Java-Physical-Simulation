@@ -8,11 +8,12 @@ import java.awt.*;
 public class UI {
     public static void drawCircle(Graphics g, Circle c, Color color) {
         g.setColor(color);
+
         g.drawOval(
-                c.s.x - c.r,
-                c.s.y - c.r,
-                c.r * 2,
-                c.r * 2
+                (int) Math.round(c.s.x - c.r),
+                (int) Math.round(c.s.y - c.r),
+                (int) Math.round(c.r * 2),
+                (int) Math.round(c.r * 2)
         );
     }
 

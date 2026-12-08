@@ -11,33 +11,35 @@ public class World {
     public JFrame frame;
     public Panel panel;
 
-    public World(JFrame frame, PhysicsPanel panel) {
-        frame.add(panel);
-        frame.setSize(800, 600);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+    public World(JFrame frame, Panel panel) {
+        this.frame = frame;
+        this.panel = panel;
+
+        this.frame.add(this.panel);
+        this.frame.setSize(800, 600);
+        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setLocationRelativeTo(null);
+        this.frame.setVisible(true);
     }
 
     public void add(Body body) {
         this.bodies.add(body);
     }
 
-    public void init () {
+    public void init() {
         if (this.gravity) for (Body body : this.bodies) body.a.y = 9.8;
     }
 
-    public void step() {
+    public void step(double t) {
         for (Body body : this.bodies) {
             check_collision();
             this.panel.repaint();
-            body.step();
-            body.show();
+            body.step(t);
         }
     }
 
 
-    public void check_collision () {
+    public void check_collision() {
         for (Body i : bodies) {
             for (Body j : bodies) {
                 if (i == j) continue;
