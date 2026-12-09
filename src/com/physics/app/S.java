@@ -1,4 +1,4 @@
-package com.pyhsics.app;
+package com.physics.app;
 
 public class S {
     public double x;

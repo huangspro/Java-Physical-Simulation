@@ -1,9 +1,9 @@
-package com.pyhsics.app;
+package com.physics.app;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class Body extends JPanel {
+public class Body extends JComponent {
     public double cor; // coefficient of restitution
     public double mass;
     public String name;
@@ -26,10 +26,8 @@ public class Body extends JPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        UI.paint(g, this);
-    }
 
+    }
 
     public void step(double t) {
         if (!this.fixed) {

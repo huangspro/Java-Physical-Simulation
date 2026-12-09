@@ -1,4 +1,4 @@
-package com.pyhsics.app;
+package com.physics.app;
 
 import java.util.ArrayList;
 import javax.swing.*;
@@ -20,10 +20,12 @@ public class World {
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
+        System.out.println("World ready");
     }
 
     public void add(Body body) {
         this.bodies.add(body);
+        System.out.println("add " + body.name);
     }
 
     public void init() {

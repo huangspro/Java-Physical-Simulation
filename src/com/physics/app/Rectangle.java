@@ -1,4 +1,7 @@
-package com.pyhsics.app;
+package com.physics.app;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class Rectangle extends Body {
     public S left_top;
@@ -24,5 +27,10 @@ public class Rectangle extends Body {
 
         this.h = left_top.y - right_bottom.y;
         this.w = right_bottom.x - left_top.x;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        UI.drawRectangle(g, this);
     }
 }

@@ -1,13 +1,14 @@
-package com.pyhsics.app;
+package com.physics.app;
 
 
 import javax.swing.*;
 import java.awt.*;
 
 
+
 public class UI {
-    public static void drawCircle(Graphics g, Circle c, Color color) {
-        g.setColor(color);
+    public static void drawCircle(Graphics g, Circle c) {
+        g.setColor(Color.RED);
 
         g.drawOval(
                 (int) Math.round(c.s.x - c.r),
@@ -17,8 +18,8 @@ public class UI {
         );
     }
 
-    public static void drawRectangle(Graphics g, Rectangle rectangle, Color color) {
-        g.setColor(color);
+    public static void drawRectangle(Graphics g, Rectangle rectangle) {
+        g.setColor(Color.BLUE);
 
         int x = (int) rectangle.left_top.x;
         int y = (int) rectangle.left_top.y;
@@ -29,8 +30,4 @@ public class UI {
         g.drawRect(x, y, width, height);
     }
 
-    public static void paint(Graphics g, Body b) {
-        if (b instanceof Rectangle) drawRectangle(g, (Rectangle) b, Color.BLUE);
-        if (b instanceof Circle) drawCircle(g, (Circle) b, Color.RED);
-    }
 }
