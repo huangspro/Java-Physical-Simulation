@@ -1,6 +1,5 @@
 package com.physics.app;
 
-import javax.swing.JPanel;
 import java.awt.*;
 
 public class Body {

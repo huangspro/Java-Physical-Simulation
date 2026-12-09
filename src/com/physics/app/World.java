@@ -1,3 +1,4 @@
+
 package com.physics.app;
 
 import java.util.ArrayList;
@@ -15,8 +16,6 @@ public class World extends JPanel {
 
     public void add(Body body) {
         bodies.add(body);
-        System.out.println("add " + body.name);
-        repaint();
     }
 
     public void init() {
@@ -38,11 +37,9 @@ public class World extends JPanel {
     }
 
     public void check_collision() {
-        for (Body i : bodies) {
-            for (Body j : bodies) {
-                if (i == j)
-                    continue;
-                Utils.check_collision(i, j);
+        for (int i = 0; i < bodies.size(); i++) {
+            for (int j = i + 1; j < bodies.size(); j++) {
+                Utils.check_collision(bodies.get(i), bodies.get(j));
             }
         }
     }

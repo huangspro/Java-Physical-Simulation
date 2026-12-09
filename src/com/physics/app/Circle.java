@@ -1,6 +1,5 @@
 package com.physics.app;
 
-import javax.swing.*;
 import java.awt.*;
 
 public class Circle extends Body {
