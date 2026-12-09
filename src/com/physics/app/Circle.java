@@ -1,6 +1,7 @@
 package com.physics.app;
 import javax.swing.*;
 import java.awt.*;
+
 public class Circle extends Body {
     public double r;
 
@@ -11,9 +12,14 @@ public class Circle extends Body {
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        System.out.println("Drawing circle");
-        UI.drawCircle(g, this);
+    public void draw(Graphics2D g) {
+        g.setColor(Color.RED);
+
+        g.drawOval(
+            (int) (s.x - r),
+            (int) (s.y - r),
+            (int) (r * 2),
+            (int) (r * 2)
+        );
     }
 }

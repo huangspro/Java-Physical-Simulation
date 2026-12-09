@@ -1,48 +1,37 @@
 package com.physics.app;
-
-import javax.swing.*;
+import javax.swing.JPanel;
 import java.awt.*;
 
-public class Body extends JComponent {
-    public double cor; // coefficient of restitution
+public class Body {
+    public double cor;
     public double mass;
     public String name;
     public boolean fixed = false;
 
-    public S s; // displacement
-    public V v; // velocity
-    public A a; // acceleration
+    public S s;
+    public V v;
+    public A a;
 
     public Body(String name, double cor, double mass,
                 S s, V v, A a) {
         this.name = name;
         this.cor = cor;
         this.mass = mass;
-
         this.s = s;
         this.v = v;
         this.a = a;
     }
 
-    @Override
-    protected void paintComponent(Graphics g) {
-
-    }
-
     public void step(double t) {
-        if (!this.fixed) {
-            // displacement: s = s0 + vt + 1/2 at²
-            this.s.x += this.v.x * t
-                    + 0.5 * this.a.x * t * t;
+        if (!fixed) {
+            s.x += v.x * t + 0.5 * a.x * t * t;
+            s.y += v.y * t + 0.5 * a.y * t * t;
 
-            this.s.y += this.v.y * t
-                    + 0.5 * this.a.y * t * t;
-
-            // velocity: v = v0 + at
-            this.v.x += this.a.x * t;
-            this.v.y += this.a.y * t;
+            v.x += a.x * t;
+            v.y += a.y * t;
         }
     }
+
+    public void draw(Graphics2D g) {
+    }
 }
-
-

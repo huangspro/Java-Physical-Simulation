@@ -1,23 +1,45 @@
 package com.physics.app;
 
 import javax.swing.*;
-import java.awt.*;
-
 
 public class Main {
 
-    public static void main(String args[]) {
-        double STEP_GAP = 0.001;
-        JFrame frame = new JFrame("Physics Simulation");
-        Panel panel = new Panel();
-        
+    public static int frequence = 60;
 
-        World phy = new World(frame, panel);
-        phy.add(new Circle(1, 1, new S(500,500), new V(10,10), new A(0,0), 10));
-        for (int i = 0; i <= 10; i++) {
-            phy.step(STEP_GAP);
-            panel.repaint();
-            System.out.println("frame" + i);
-        }
+    public static void main(String args[]) {
+
+        JFrame frame = new JFrame("Physics Simulation");
+
+        World world = new World();
+
+        frame.setContentPane(world);
+        frame.setSize(800, 600);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+        world.add(new Circle(
+                1, 1,
+                new S(0, 0),
+                new V(10, 20),
+                new A(0, 0),
+                10));
+        world.add(new Rectangle(
+                1, 1,
+                new S(0, 100),
+                new S(500, 150),
+                new V(0, 0),
+                new A(0, 0)
+                ));
+
+        world.init();
+
+        double dt = 0.01;
+
+        Timer timer = new Timer(1000 / frequence, e -> {
+            world.step(dt);
+        });
+
+        timer.start();
     }
 }

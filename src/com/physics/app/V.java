@@ -16,7 +16,6 @@ public class V {
     public V add(V other) {
         return new V(
                 this.x + other.x,
-                this.y + other.y
-        );
+                this.y + other.y);
     }
 }

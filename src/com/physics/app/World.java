@@ -4,49 +4,59 @@ import java.util.ArrayList;
 import javax.swing.*;
 import java.awt.*;
 
+public class World extends JPanel {
 
-public class World {
     public boolean gravity = true;
     public ArrayList<Body> bodies = new ArrayList<>();
-    public JFrame frame;
-    public Panel panel;
 
-    public World(JFrame frame, Panel panel) {
-        this.frame = frame;
-        this.panel = panel;
-
-        this.frame.add(this.panel);
-        this.frame.setSize(800, 600);
-        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setLocationRelativeTo(null);
-        this.frame.setVisible(true);
-        System.out.println("World ready");
+    public World() {
+        setBackground(Color.WHITE);
     }
 
     public void add(Body body) {
-        this.bodies.add(body);
+        bodies.add(body);
         System.out.println("add " + body.name);
+        repaint();
     }
 
     public void init() {
-        if (this.gravity) for (Body body : this.bodies) body.a.y = 9.8;
-    }
-
-    public void step(double t) {
-        for (Body body : this.bodies) {
-            check_collision();
-            this.panel.repaint();
-            body.step(t);
+        if (gravity) {
+            for (Body body : bodies) {
+                body.a.y = 0;
+            }
         }
     }
 
+    public void step(double t) {
+        check_collision();
+
+        for (Body body : bodies) {
+            body.step(t);
+        }
+
+        repaint();
+    }
 
     public void check_collision() {
         for (Body i : bodies) {
             for (Body j : bodies) {
-                if (i == j) continue;
+                if (i == j)
+                    continue;
                 Utils.check_collision(i, j);
             }
         }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        for (Body body : bodies) {
+            body.draw(g2);
+        }
+
+        g2.dispose();
     }
 }

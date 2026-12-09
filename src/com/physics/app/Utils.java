@@ -25,13 +25,11 @@ public class Utils {
         // Find the closest point on rectangle
         double closestX = Math.max(
                 rectangle.left_top.x,
-                Math.min(circle.s.x, rectangle.right_bottom.x)
-        );
+                Math.min(circle.s.x, rectangle.right_bottom.x));
 
         double closestY = Math.max(
                 rectangle.right_bottom.y,
-                Math.min(circle.s.y, rectangle.left_top.y)
-        );
+                Math.min(circle.s.y, rectangle.left_top.y));
 
         // Vector from circle center to closest point
         double dx = closestX - circle.s.x;
@@ -60,8 +58,7 @@ public class Utils {
 
             double min = Math.min(
                     Math.min(left, right),
-                    Math.min(bottom, top)
-            );
+                    Math.min(bottom, top));
 
             if (min == left) {
                 nx = -1;
@@ -188,19 +185,17 @@ public class Utils {
             // Calculate overlap
             double overlapX = Math.min(
                     rect1.right_bottom.x,
-                    rect2.right_bottom.x
-            ) - Math.max(
-                    rect1.left_top.x,
-                    rect2.left_top.x
-            );
+                    rect2.right_bottom.x)
+                    - Math.max(
+                            rect1.left_top.x,
+                            rect2.left_top.x);
 
             double overlapY = Math.min(
                     rect1.left_top.y,
-                    rect2.left_top.y
-            ) - Math.max(
-                    rect1.right_bottom.y,
-                    rect2.right_bottom.y
-            );
+                    rect2.left_top.y)
+                    - Math.max(
+                            rect1.right_bottom.y,
+                            rect2.right_bottom.y);
 
             // Collision normal
             double nx = 0;
