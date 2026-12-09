@@ -16,6 +16,7 @@ public class Main {
             frame.setResizable(false);
             frame.setVisible(true);
 
+            world.gravity = true;
             world.start();
         });
     }

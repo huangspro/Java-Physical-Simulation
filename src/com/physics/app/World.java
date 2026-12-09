@@ -11,10 +11,8 @@ public class World extends JPanel {
     public boolean gravity = true;
     public ArrayList<Body> bodies = new ArrayList<>();
 
-
     private final int width;
     private final int height;
-
     private final int fps = 600;
     private Timer timer;
 
@@ -24,8 +22,23 @@ public class World extends JPanel {
 
         setPreferredSize(new Dimension(width, height));
         setBackground(Color.WHITE);
-
+        listen();
         init();
+    }
+
+    public void listen() {
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mousePressed(java.awt.event.MouseEvent e) {
+                if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                    // 左键创建 Circle
+                    createCircle(e.getX(), e.getY());
+                } else if (e.getButton() == java.awt.event.MouseEvent.BUTTON3) {
+                    // 右键创建 Rectangle
+                    createRectangle(e.getX(), e.getY());
+                }
+            }
+        });
     }
 
     // 添加物体
@@ -38,33 +51,30 @@ public class World extends JPanel {
         bodies.clear();
 
         createWalls();
-        createRandomBodies();
 
-        if (gravity) {
-            for (Body body : bodies) {
-                body.a.y = 0;
-            }
-        }
+        if (gravity)
+            for (Body body : bodies)
+                body.a.y = this.gravity ? 0.0001 : 0;
     }
 
     // 创建墙壁
     private void createWalls() {
         Rectangle[] walls = {
-            new Rectangle(1, 0,
-                    new S(0, 0), new S(width, 10),
-                    new V(0, 0), new A(0, 0)),
+                new Rectangle(1, 0,
+                        new S(0, 0), new S(width, 10),
+                        new V(0, 0), new A(0, 0)),
 
-            new Rectangle(1, 0,
-                    new S(0, height - 10), new S(width, height),
-                    new V(0, 0), new A(0, 0)),
+                new Rectangle(1, 0,
+                        new S(0, height - 10), new S(width, height),
+                        new V(0, 0), new A(0, 0)),
 
-            new Rectangle(1, 0,
-                    new S(0, 0), new S(10, height),
-                    new V(0, 0), new A(0, 0)),
+                new Rectangle(1, 0,
+                        new S(0, 0), new S(10, height),
+                        new V(0, 0), new A(0, 0)),
 
-            new Rectangle(1, 0,
-                    new S(width - 10, 0), new S(width, height),
-                    new V(0, 0), new A(0, 0))
+                new Rectangle(1, 0,
+                        new S(width - 10, 0), new S(width, height),
+                        new V(0, 0), new A(0, 0))
         };
 
         for (Rectangle wall : walls) {
@@ -73,36 +83,29 @@ public class World extends JPanel {
         }
     }
 
-    // 创建随机物体
-    private void createRandomBodies() {
-        Random r = new Random();
+    // 根据鼠标位置创建矩形
+    private void createRectangle(double x, double y) {
+        V v = new V(0, 0);
 
-        for (int i = 0; i < 20; i++) {
-            double x = 30 + r.nextDouble() * (width - 100);
-            double y = 30 + r.nextDouble() * (height - 100);
+        A a = new A(0, gravity ? 0.0001 : 0);
 
-            V v = new V(
-                    r.nextDouble() * 10 - 5,
-                    r.nextDouble() * 10 - 5
-            );
+        Rectangle rectangle = new Rectangle(1, 0.8, new S(x - 15, y - 15), new S(x + 15, y + 15), v, a);
 
-            A a = new A(0, 0);
+        add(rectangle);
+        repaint();
+    }
 
-            if (i < 10) {
-                add(new Rectangle(
-                        1, 0.8,
-                        new S(x, y),
-                        new S(x + 30, y + 30),
-                        v, a
-                ));
-            } else {
-                add(new Circle(
-                        0.9, 3,
-                        new S(x, y),
-                        v, a, 15
-                ));
-            }
-        }
+    // 根据鼠标位置创建圆形
+    private void createCircle(double x, double y) {
+
+        V v = new V(0, 0);
+
+        A a = new A(0, gravity ? 0.0001 : 0);
+
+        Circle circle = new Circle(1, 3, new S(x, y), v, a, 15);
+
+        add(circle);
+        repaint();
     }
 
     // 启动模拟
@@ -142,8 +145,7 @@ public class World extends JPanel {
             for (int j = i + 1; j < bodies.size(); j++) {
                 Utils.check_collision(
                         bodies.get(i),
-                        bodies.get(j)
-                );
+                        bodies.get(j));
             }
         }
     }
@@ -164,7 +166,7 @@ public class World extends JPanel {
         g2.setFont(new Font("Arial", Font.BOLD, 16));
 
         g2.drawString("fps: " + fps, 20, 30);
-        g2.drawString("Bodies: " + bodies.size(), 20, 55);
+        g2.drawString("Bodies: " + (bodies.size() - 4), 20, 55);
         g2.drawString("Gravity: " + gravity, 20, 80);
 
         g2.dispose();
