@@ -1,4 +1,5 @@
 package com.physics.app;
+
 import javax.swing.JPanel;
 import java.awt.*;
 
@@ -13,7 +14,7 @@ public class Body {
     public A a;
 
     public Body(String name, double cor, double mass,
-                S s, V v, A a) {
+            S s, V v, A a) {
         this.name = name;
         this.cor = cor;
         this.mass = mass;

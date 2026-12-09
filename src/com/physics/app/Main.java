@@ -29,8 +29,7 @@ public class Main {
                 new S(0, 100),
                 new S(500, 150),
                 new V(0, 0),
-                new A(0, 0)
-                ));
+                new A(0, 0)));
 
         world.init();
 

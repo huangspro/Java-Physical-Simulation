@@ -1,4 +1,5 @@
 package com.physics.app;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -6,7 +7,7 @@ public class Circle extends Body {
     public double r;
 
     public Circle(double cor, double mass,
-                  S s, V v, A a, double r) {
+            S s, V v, A a, double r) {
         super("Circle", cor, mass, s, v, a);
         this.r = r;
     }
@@ -16,10 +17,9 @@ public class Circle extends Body {
         g.setColor(Color.RED);
 
         g.drawOval(
-            (int) (s.x - r),
-            (int) (s.y - r),
-            (int) (r * 2),
-            (int) (r * 2)
-        );
+                (int) (s.x - r),
+                (int) (s.y - r),
+                (int) (r * 2),
+                (int) (r * 2));
     }
 }
